@@ -5,7 +5,7 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 }
 
 /**
- * Шаблон разводящей страницы услуг для bitrix:news.detail.
+ * Шаблон страницы услуг для bitrix:news.detail.
  * Подготавливает данные до передачи в template.php.
  *
  * @var array $arParams

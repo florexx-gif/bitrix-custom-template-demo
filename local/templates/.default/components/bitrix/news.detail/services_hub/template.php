@@ -156,7 +156,7 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 										<?php if(trim((string)$rawDescription) !== ''){?>
 											<div class="hub-options__price"><?=$rawDescription?></div>
 										<?php }?>
-										<a class="hub-options__button hub-button" href="#">Оставить заявку</a>
+										<a class="hub-options__button hub-button" href="#"><?= htmlspecialcharsbx($pricingButtonLabel) ?></a>
 									</div>
 								</div>
 							<?php }?>
@@ -345,19 +345,3 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 	</div>
 </section>
 <?php }?>
-    <?php include $_SERVER["DOCUMENT_ROOT"].'/include/feedback_form.php'; ?>
-
-
-
-
-
-<script type="text/javascript">
-	BX.ready(function() {
-		var slider = new JCNewsSlider('<?=CUtil::JSEscape($this->GetEditAreaId($arResult['ID']));?>', {
-			imagesContainerClassName: 'news-detail-slider-container',
-			leftArrowClassName: 'news-detail-slider-arrow-container-left',
-			rightArrowClassName: 'news-detail-slider-arrow-container-right',
-			controlContainerClassName: 'news-detail-slider-control'
-		});
-	});
-</script>

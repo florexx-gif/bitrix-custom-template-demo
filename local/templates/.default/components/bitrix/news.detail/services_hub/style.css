@@ -200,7 +200,7 @@
 	text-decoration: none;
 }
 
-/* Разводящая страница услуг: основные блоки */
+/* Страница услуг: основные блоки */
 .hub-hero {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
