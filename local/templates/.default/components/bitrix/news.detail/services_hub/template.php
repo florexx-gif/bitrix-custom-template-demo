@@ -40,8 +40,10 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 						</ul>
 				<?php } ?>
 				<h1 class="hub-hero__title"><?= $arResult['NAME'] ?></h1>
-				<?php if ($arResult['PROPERTIES']['LEAD_HTML']['~VALUE']['TEXT'] !== ''){ ?>
-					<div class="hub-hero__description"><?= $arResult['PROPERTIES']['LEAD_HTML']['~VALUE']['TEXT']; ?></div>
+				<?php $leadHtml = $arResult['PROPERTIES']['LEAD_HTML']['~VALUE'] ?? '';
+				$leadHtml = is_array($leadHtml) ? (string)($leadHtml['TEXT'] ?? '') : (string)$leadHtml;?>
+				<?php if (trim($leadHtml) !== ''){ ?>
+					<div class="hub-hero__description"><?= $leadHtml; ?></div>
 				<?php } ?>
 
 				<?php if ($heroButtonLabel !== ''){ ?>
@@ -71,12 +73,14 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 			<div class="hub-scope__grid">
 				<?php foreach($arResult['PROPERTIES']['SCOPE_ITEMS']['VALUE'] as $rowIndex=>$rawValue){?>
 					<?php foreach($arResult['PROPERTIES']['SCOPE_ITEMS']['DESCRIPTION'] as $descIndex=>$rawDescription){?>
-						<?php if ($rowIndex == $descIndex){?>
+						<?php if ($rowIndex == $descIndex){
+							$scopeText = is_array($rawValue) ? (string)($rawValue['TEXT'] ?? '') : (string)$rawValue;
+							$scopeText = trim($scopeText);?>
 							<div class="hub-scope__item">
 								<?php if(trim((string)$rawDescription) !== ''){?>
 									<span class="hub-scope__number"><?=htmlspecialcharsbx($rawDescription)?></span>
 								<?php }?>
-								<p class="hub-scope__text"><?=$rawValue?></p>
+								<p class="hub-scope__text"><?=$scopeText?></p>
 							</div>
 						<?php }?>
 					<?php }?>
@@ -144,9 +148,11 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 								<div class="hub-options__row<?php if($rowIndex >= (int)(($arResult['PROPERTIES']['OPTIONS_VISIBLE']['VALUE'] ?? '') ?: 2)){?> hub-options__row--hidden<?php }?>">
 									<div class="hub-options__info">
 										<div class="hub-options__name"><?=$optionName?></div>
-										<?php if(!empty($arResult['PROPERTIES']['OPTIONS_TAGS']['~VALUE'][$rowIndex])){?>
+										<?php $optionTagValue = $arResult['PROPERTIES']['OPTIONS_TAGS']['~VALUE'][$rowIndex] ?? '';
+										$optionTagValue = is_array($optionTagValue) ? (string)($optionTagValue['TEXT'] ?? '') : (string)$optionTagValue;?>
+										<?php if($optionTagValue !== ''){?>
 											<div class="hub-options__badges">
-												<?php foreach(array_filter(array_map('trim', explode(';', (string)$arResult['PROPERTIES']['OPTIONS_TAGS']['~VALUE'][$rowIndex]))) as $optionTag){?>
+												<?php foreach(array_filter(array_map('trim', explode(';', $optionTagValue))) as $optionTag){?>
 													<div class="hub-options__badge"><?=$optionTag?></div>
 												<?php }?>
 											</div>
@@ -173,7 +179,9 @@ $pricingButtonLabel = trim((string)($arParams['PRICING_BUTTON_TEXT'] ?? 'Ост�
 		<div class="hub-info">
 			<?php foreach($arResult['PROPERTIES']['INFO_TABLES']['~VALUE'] as $tableIndex=>$rawValue){?>
 				<?php $infoTableHtml = is_array($rawValue) ? (string)($rawValue['TEXT'] ?? '') : (string)$rawValue;
-				$infoTableHeader = trim((string)($arResult['PROPERTIES']['INFO_TABLE_TITLES']['~VALUE'][$tableIndex] ?? ''));?>
+				$infoTableHeaderValue = $arResult['PROPERTIES']['INFO_TABLE_TITLES']['~VALUE'][$tableIndex] ?? '';
+				$infoTableHeaderValue = is_array($infoTableHeaderValue) ? (string)($infoTableHeaderValue['TEXT'] ?? '') : (string)$infoTableHeaderValue;
+				$infoTableHeader = trim($infoTableHeaderValue);?>
 				<?php if(trim($infoTableHtml) !== ''){?>
 					<div class="hub-info__item">
 						<div class="hub-info__scroll">
