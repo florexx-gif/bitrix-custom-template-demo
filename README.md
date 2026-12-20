@@ -13,6 +13,8 @@
 ```text
 bitrix-custom-template-demo/
 ├── README.md
+├── examples/
+│   └── footer-faq.php
 ├── previews/
 │   ├── faq-desktop.png
 │   ├── faq-mobile.png
@@ -113,6 +115,8 @@ bitrix-custom-template-demo/
 | `ANSWER` | HTML/текст, множественное | Вопросы и ответы. У свойства должна быть включена галка «Выводить поле для описания значения»: в описании (`DESCRIPTION[$i]`) хранится вопрос, в значении (`~VALUE[$i]`) — ответ вида `['TEXT' => '<p>HTML</p>', 'TYPE' => 'HTML']` (допускается и обычная строка). |
 
 ### Вызов в `footer.php`
+
+Готовый пример для вставки в `footer.php` с комментариями и пояснениями — в файле [`examples/footer-faq.php`](examples/footer-faq.php).
 
 ```php
 <?php
