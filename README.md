@@ -39,13 +39,13 @@ bitrix-custom-template-demo/
                             └── script.js
 ```
 
-## Первый пример: разводящая страница услуг (`bitrix:news.detail`)
+## Первый пример: шаблон страницы услуг (`bitrix:news.detail`)
 
 ### Превью
 
 <p align="center">
-  <a href="previews/services-hub-full.png"><img src="previews/services-hub-preview.png" alt="Разводящая страница услуг — первый экран на десктопе" width="560"></a>
-  <a href="previews/services-hub-mobile-full.png"><img src="previews/services-hub-mobile.png" alt="Разводящая страница услуг — первый экран на мобильном" width="150"></a>
+  <a href="previews/services-hub-full.png"><img src="previews/services-hub-preview.png" alt="Страница услуг — первый экран на десктопе" width="560"></a>
+  <a href="previews/services-hub-mobile-full.png"><img src="previews/services-hub-mobile.png" alt="Страница услуг — первый экран на мобильном" width="150"></a>
 </p>
 
 <p align="center"><sub>Клик по превью открывает скриншот целиком: десктоп — 1235×6860, мобильный — 375×8582. Полный скриншот показывает всю страницу: блоки, прайс, пакеты, преимущества и свёрнутые строки с «Показать ещё».</sub></p>
