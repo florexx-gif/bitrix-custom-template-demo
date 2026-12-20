@@ -6,11 +6,20 @@
 
 Шаблон основан на реальном проекте и обезличен для публикации: тексты, названия и иллюстрации заменены, структура блоков, логика вывода данных и интерактив сохранены.
 
+Скриншоты ниже — превью вёрстки на тестовых данных из локального стенда, а не снимки с боевого сайта.
+
 ## Структура
 
 ```text
 bitrix-custom-template-demo/
 ├── README.md
+├── previews/
+│   ├── faq-desktop.png
+│   ├── faq-mobile.png
+│   ├── services-hub-desktop.png
+│   ├── services-hub-full.png
+│   ├── services-hub-mobile.png
+│   └── services-hub-mobile-full.png
 └── local/
     └── templates/
         └── .default/
@@ -31,6 +40,15 @@ bitrix-custom-template-demo/
 ```
 
 ## Первый пример: разводящая страница услуг (`bitrix:news.detail`)
+
+### Превью
+
+<p align="center">
+  <a href="previews/services-hub-full.png"><img src="previews/services-hub-desktop.png" alt="Разводящая страница услуг — первый экран на десктопе" width="640"></a>
+  <a href="previews/services-hub-mobile-full.png"><img src="previews/services-hub-mobile.png" alt="Разводящая страница услуг — первый экран на мобильном" width="150"></a>
+</p>
+
+<p align="center"><sub>Клик по превью открывает скриншот целиком: десктоп — 1235×6860, мобильный — 375×8582. Полный скриншот показывает всю страницу: блоки, прайс, пакеты, преимущества и свёрнутые строки с «Показать ещё».</sub></p>
 
 * **`result_modifier.php`** — подготовка данных до передачи в шаблон:
   * Три inline SVG-иконки для бейджей hero-блока (циклически повторяются в шаблоне).
@@ -76,6 +94,13 @@ bitrix-custom-template-demo/
 * Множественные свойства (например, `OPTIONS_TAGS`) в шаблоне разбираются по разделителю `;`.
 
 ## Второй пример: FAQ-аккордеон в футере (`bitrix:news.list`)
+
+### Превью
+
+<p align="center">
+  <a href="previews/faq-desktop.png"><img src="previews/faq-desktop.png" alt="FAQ-аккордеон на десктопе: открыт первый вопрос" width="640"></a>
+  <a href="previews/faq-mobile.png"><img src="previews/faq-mobile.png" alt="FAQ-аккордеон на мобильном: открыт первый вопрос" width="150"></a>
+</p>
 
 **Назначение.** FAQ-блок, который выводится внизу сайта (в `footer.php`) и показывает вопросы и ответы того раздела, на котором находится посетитель. На страницу — один элемент инфоблока: в свойстве `URL_RAZDELA` хранится путь раздела, и фильтр компонента находит только его.
 
