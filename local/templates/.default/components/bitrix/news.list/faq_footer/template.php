@@ -1,13 +1,14 @@
 <?php
 
+/**
+ * Шаблон faq_footer для bitrix:news.list
+ * Задача: сквозной блок FAQ в футере с привязкой по URL
+ * Структура свойства ANSWER: VALUE (HTML) = ответ, DESCRIPTION (строка) = вопрос
+ */
+
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
-/**
- * FAQ-аккордеон в футере для bitrix:news.list.
- * Только вывод подготовленных в result_modifier.php данных.
- *
- * @var array $arResult
- */
+/** @var array $arResult */
 
 if (empty($arResult['FAQ_BLOCKS']))
 {
