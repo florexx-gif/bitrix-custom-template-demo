@@ -1,6 +1,6 @@
 # Шаблон страницы услуг на 1С-Битрикс (news.detail)
 
-Этот репозиторий содержит пример моего подхода к работе с 1С-Битрикс.
+Этот репозиторий содержит примеры моего подхода к работе с 1С-Битрикс.
 
 В коммерческих проектах я редко пишу компоненты с нуля (`component.php`). Обычно задача выглядит так: есть штатный компонент (например, `bitrix:news.detail`), и нужно сделать под него кастомный шаблон, чтобы контент редактировался через админку, а вёрстка точно соответствовала макету из Figma.
 
@@ -16,8 +16,14 @@ bitrix-custom-template-demo/
         └── .default/
             └── components/
                 └── bitrix/
-                    └── news.detail/
-                        └── services_hub/
+                    ├── news.detail/
+                    │   └── services_hub/
+                    │       ├── result_modifier.php
+                    │       ├── template.php
+                    │       ├── style.css
+                    │       └── script.js
+                    └── news.list/
+                        └── faq_footer/
                             ├── result_modifier.php
                             ├── template.php
                             ├── style.css
@@ -68,6 +74,69 @@ bitrix-custom-template-demo/
 * Для «Показать ещё» в `.hub-options` и `.hub-info` используется разметка и классы из `template.php`; `script.js` рассчитан именно на эти селекторы.
 * Для интерактива `script.js` нужен jQuery, подключённый на странице.
 * Множественные свойства (например, `OPTIONS_TAGS`) в шаблоне разбираются по разделителю `;`.
+
+## Второй пример: FAQ-аккордеон в футере (`bitrix:news.list`)
+
+**Назначение.** FAQ-блок, который выводится внизу сайта (в `footer.php`) и показывает вопросы и ответы того раздела, на котором находится посетитель. На страницу — один элемент инфоблока: в свойстве `URL_RAZDELA` хранится путь раздела, и фильтр компонента находит только его.
+
+### Поля инфоблока
+
+| Поле | Тип | Описание |
+| :--- | :--- | :--- |
+| `NAME` | строка | «Название блока» — заголовок FAQ на странице. Если не заполнено, берётся стандартное имя элемента (`$arItem['NAME']`). |
+| `URL_RAZDELA` | строка | Путь раздела, на котором показывать блок, например `/konsultaciya-po-zhilishchnym-sporam/`. По нему срабатывает фильтр. |
+| `ANSWER` | HTML/текст, множественное | Вопросы и ответы. У свойства должна быть включена галка «Выводить поле для описания значения»: в описании (`DESCRIPTION[$i]`) хранится вопрос, в значении (`~VALUE[$i]`) — ответ вида `['TEXT' => '<p>HTML</p>', 'TYPE' => 'HTML']` (допускается и обычная строка). |
+
+### Вызов в `footer.php`
+
+```php
+<?php
+\Bitrix\Main\Loader::includeModule('iblock');
+
+$GLOBALS['FAQ_FILTER'] = array(
+    'IBLOCK_ID' => 29,
+    'ACTIVE' => 'Y',
+    'PROPERTY_URL_RAZDELA' => $APPLICATION->GetCurPage(),
+);
+
+$APPLICATION->IncludeComponent(
+    'bitrix:news.list',
+    'faq_footer',
+    array(
+        'FILTER_NAME' => 'FAQ_FILTER',
+        'PROPERTY_CODE' => array('NAME', 'ANSWER'),
+        'NEWS_COUNT' => 1,
+        'CACHE_TYPE' => 'A',
+        'CACHE_TIME' => 3600,
+        'CACHE_FILTER' => 'Y',
+        'SET_STATUS_404' => 'N',
+        'INCLUDE_IBLOCK_INTO_CHAIN' => 'N',
+        'ADD_SECTIONS_CHAIN' => 'N',
+    ),
+    false
+);
+?>
+```
+
+**Почему обязателен `PROPERTY_CODE`.** По умолчанию `bitrix:news.list` не подтягивает свойства элементов в `$arResult['ITEMS']['PROPERTIES']`. Без `'PROPERTY_CODE' => array('NAME', 'ANSWER')` в шаблон не попадут ни заголовок блока, ни сами вопросы с ответами, и аккордеон просто не выведется.
+
+### Что умеет пример
+
+* **Композитный кэш:** `CACHE_TYPE => 'A'`, `CACHE_TIME => 3600` и `CACHE_FILTER => 'Y'` — отдельный кэш на каждый фильтр, то есть на каждую страницу раздела.
+* **Логика отделена от вёрстки:** вся подготовка данных живёт в `result_modifier.php`, в `template.php` — только циклы и HTML.
+* **Безопасность:** вопросы экранируются через `htmlspecialcharsbx`; HTML-ответы выводятся как есть, потому что это доверенный контент из админки.
+* **Доступный аккордеон:** кнопка с `aria-expanded` и `aria-controls`, уникальный `id` у каждого ответа, видимый фокус через `:focus-visible`.
+* **jQuery-делегирование:** обработчик вешается на `document`, поэтому скрипт не ломается при кэшировании и повторной отрисовке блока.
+* **Чистый рендер:** блок без живых ответов не выводится вовсе; `SET_STATUS_404 => 'N'` и отключённые цепочки (`INCLUDE_IBLOCK_INTO_CHAIN`, `ADD_SECTIONS_CHAIN`) не мешают навигации сайта.
+
+### Файлы шаблона
+
+`local/templates/.default/components/bitrix/news.list/faq_footer/`:
+
+* `result_modifier.php` — собирает `FAQ_BLOCKS` из `ITEMS`: заголовок блока, вопросы, HTML-ответы, уникальные `id`; пропускает пустые ответы и блоки без них.
+* `template.php` — только вывод: `<section class="faq">` → контейнер → заголовок → список аккордеона.
+* `style.css` — стили в палитре блока (акцент `#0F766E`, фон `#F3F5F2`, текст `#17211E`), только scoped-классы `.faq__*`, адаптив до 640px.
+* `script.js` — открытие/закрытие ответа через jQuery `slideDown`/`slideUp` и переключение `aria-expanded` и класса `active`.
 
 ## Мой подход к Битрикс-разработке
 
