@@ -16,10 +16,10 @@ bitrix-custom-template-demo/
 ├── previews/
 │   ├── faq-desktop.png
 │   ├── faq-mobile.png
-│   ├── services-hub-desktop.png
 │   ├── services-hub-full.png
 │   ├── services-hub-mobile.png
-│   └── services-hub-mobile-full.png
+│   ├── services-hub-mobile-full.png
+│   └── services-hub-preview.png
 └── local/
     └── templates/
         └── .default/
@@ -44,7 +44,7 @@ bitrix-custom-template-demo/
 ### Превью
 
 <p align="center">
-  <a href="previews/services-hub-full.png"><img src="previews/services-hub-desktop.png" alt="Разводящая страница услуг — первый экран на десктопе" width="560"></a>
+  <a href="previews/services-hub-full.png"><img src="previews/services-hub-preview.png" alt="Разводящая страница услуг — первый экран на десктопе" width="560"></a>
   <a href="previews/services-hub-mobile-full.png"><img src="previews/services-hub-mobile.png" alt="Разводящая страница услуг — первый экран на мобильном" width="150"></a>
 </p>
 
