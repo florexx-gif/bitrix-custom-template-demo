@@ -44,7 +44,7 @@ bitrix-custom-template-demo/
 ### Превью
 
 <p align="center">
-  <a href="previews/services-hub-full.png"><img src="previews/services-hub-desktop.png" alt="Разводящая страница услуг — первый экран на десктопе" width="640"></a>
+  <a href="previews/services-hub-full.png"><img src="previews/services-hub-desktop.png" alt="Разводящая страница услуг — первый экран на десктопе" width="560"></a>
   <a href="previews/services-hub-mobile-full.png"><img src="previews/services-hub-mobile.png" alt="Разводящая страница услуг — первый экран на мобильном" width="150"></a>
 </p>
 
@@ -98,7 +98,7 @@ bitrix-custom-template-demo/
 ### Превью
 
 <p align="center">
-  <a href="previews/faq-desktop.png"><img src="previews/faq-desktop.png" alt="FAQ-аккордеон на десктопе: открыт первый вопрос" width="640"></a>
+  <a href="previews/faq-desktop.png"><img src="previews/faq-desktop.png" alt="FAQ-аккордеон на десктопе: открыт первый вопрос" width="560"></a>
   <a href="previews/faq-mobile.png"><img src="previews/faq-mobile.png" alt="FAQ-аккордеон на мобильном: открыт первый вопрос" width="150"></a>
 </p>
 
